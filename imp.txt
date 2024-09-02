@@ -1,0 +1,341 @@
+// user snippet for cp
+{
+   "cpp_template": {
+    "prefix": ["cp"],
+    "body": [
+        "#pragma GCC optimize(\"Ofast\")",
+        "#pragma GCC target(\"sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx,avx2,fma\")",
+        "#pragma GCC optimize(\"unroll-loops\")",
+        "#include <bits/stdc++.h>",
+        "using namespace std;",
+        "typedef long long int ll;",
+        "",
+        "#define maxpq priority_queue<int>",
+        "#define minpq priority_queue<int, vector<int>, greater<int> >",
+        "#define vi vector<int>",
+        "#define vll vector<ll>",
+        "#define vs vector<string>",
+        "#define fi first",
+        "#define se second",
+        "#define endl '\\n'",
+        "#define mod (int) 998244353",
+        "#define MOD (int) 1e9+7",
+        "#define inf (int)(1e18)",
+        "",
+        "int gcd(int a, int b) { if (a == 0) return b; return gcd(b % a, a);}",
+        "int max(int a, int b) {if (a > b) return a; else return b;}",
+        "int min(int a, int b) {if (a < b) return a; else return b;}",
+        "",
+        "template <typename T>",
+        "void inputvec(vector<T> &a) {",
+        "    for (auto &x : a) {",
+        "        cin >> x;",
+        "    }",
+        "}",
+        "",
+        "template <typename T>",
+        "void outputvec(const vector<T> &a) {",
+        "    copy(a.begin(), a.end(), ostream_iterator<T>(cout, \" \"));",
+        "    cout << \"\\n\";",
+        "}",
+        "",
+        "const int N = 1500000;",
+        "bool sieve[N+1];",
+        "void createSieve() {",
+        "    for (int i = 2; i <= N; i++) {",
+        "        sieve[i] = true;",
+        "    }",
+        "    for (int i = 2; i * i <= N; i++) {",
+        "        if (sieve[i] == true) {",
+        "            for (int j = i * i; j <= N; j += i) {",
+        "                sieve[j] = false;",
+        "            }",
+        "        }",
+        "    }",
+        "}",
+        "",
+        "vector<int> generatePrimeUpton(int n) {",
+        "    createSieve();",
+        "    vector<int> ds;",
+        "    for (int i = 2; i < n; i++) {",
+        "        if (sieve[i] == true) ds.push_back(i);",
+        "    }",
+        "    return ds;",
+        "}",
+        "",
+        "void printFirstnPrimes(int n) {",
+        "    createSieve();",
+        "    int count = 0;",
+        "    for (int i = 2; i <= N && count < n; ++i) {",
+        "        if (sieve[i]) {",
+        "            cout << i << \" \";",
+        "            count++;",
+        "        }",
+        "    }",
+        "    cout << endl;",
+        "}",
+        "",
+        "vector<int> SieveUpton(int n) {",
+        "    vector<int> prime(n+1, 1);",
+        "    prime[0] = prime[1] = 0;",
+        "    for (int i = 2; i * i <= n; i++) {",
+        "        if (prime[i]) {",
+        "            for (int j = i * i; j <= n; j += i) prime[j] = false;",
+        "        }",
+        "    }",
+        "    return prime;",
+        "}",
+        "",
+        "int spf[N+1];",
+        "void primefactorSieve() {",
+        "    for (int i = 2; i <= N; i++) {",
+        "        spf[i] = i;",
+        "    }",
+        "    for (int i = 2; i * i <= N; i++) {",
+        "        if (spf[i] == i) {",
+        "            for (int j = i * i; j <= N; j += i) {",
+        "               if (spf[j] == j) spf[j] = i;",
+        "            }",
+        "        }",
+        "    }",
+        "}",
+        "",
+        "void printPrimeFactorOfn(int n) {",
+        "    primefactorSieve();",
+        "    while (n != 1) {",
+        "        cout << spf[n] << \" \";",
+        "        n = n / spf[n];",
+        "    }",
+        "    cout << \"\\n\";",
+        "}",
+        "",
+        "unsigned long long factorial(ll n) {",
+        "    unsigned long long result = 1;",
+        "    for (ll i = 1; i <= n; ++i) {",
+        "        result *= i;",
+        "    }",
+        "    return result;",
+        "}",
+        "",
+        "unsigned long long nCr(int n, int r) {",
+        "    if (r > n) return 0;",
+        "    if (r == 0 || r == n) return 1;",
+        "    if (r > n - r) r = n - r;",
+        "    unsigned long long result = 1;",
+        "    for (int i = 0; i < r; ++i) {",
+        "        result *= (n - i);",
+        "        result /= (i + 1);",
+        "    }",
+        "    return result;",
+        "}",
+        "",
+        "struct Compare {",
+        "    bool operator()(int a, int b) {",
+        "        return a > b;",
+        "    }",
+        "};",
+        "",
+        "void solve() {",
+        "    int n;",
+        "    cin >> n;",
+        "    vll v(n);",
+        "    inputvec(v);",
+        "    outputvec(v);",
+        "    cout << endl;",
+        "}",
+        "",
+        "int main() {",
+        "    ios_base::sync_with_stdio(false);", 
+        "    cin.tie(NULL);",
+        "",
+        "#ifndef ONLINE_JUDGE",
+        "    freopen(\"input.txt\", \"r\", stdin);",
+        "    freopen(\"output.txt\", \"w\", stdout);",
+        "    freopen(\"error.txt\", \"w\", stderr);",
+        "#endif",
+        "",
+        "    ll it = 1;",
+        "    // cin >> it;",
+        "",
+        "    while (it--) solve();",
+        "",
+        "    return 0;",
+        "}"
+    ],
+    "description": "C++ Competitive Programming Template"
+    },
+    "Add author comment": {
+        "prefix": "author",
+        "body": [
+            "/**",
+            " *    author:  Bhagwat Solunke",
+            " *    created: ${CURRENT_DATE} ${CURRENT_TIME}",
+            "**/"
+        ],
+        "description": "Add author and created date comment block"
+    }
+}
+
+// vscode-keybindings for navigation with I/J/K/L and additional functionality with surrounding characters 
+
+// Place your key bindings in this file to overwrite the defaults
+// ALT + I/J/K/L: up/left/down/right
+// ALT + SHIFT + I/J/K/L: mark text up/left/down/right
+// CTRL + J/L: send cursor to start/end of line
+// CTRL + ALT + J/L: send cursor to start/end of word
+// CTRL + ALT + U/O: send cursor to "wordPartLeft"/"wordPartRight"
+// CTRL + ALT +  SHIFT + U/O: mark from cursor to "wordPartLeft"/"wordPartRight"
+// CTRL + ALT + Y: got to declaration
+// CTRL + I/K: add/remove another cursor up/down
+// -- IF LINEJUMPER IS INSTALLED -- //
+// CTRL + ALT + I/K: move cursor 10 lines up/down
+// CTRL + ALT + SHIFT + I/K: mark 10 lines up/down
+
+[
+    {
+      "key": "ctrl+shift+i",
+      "command": "editor.action.moveLinesUpAction",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "ctrl+shift+k",
+      "command": "editor.action.moveLinesDownAction",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+k",
+      "command": "cursorDown",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+i",
+      "command": "cursorUp",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+l",
+      "command": "cursorRight",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+j",
+      "command": "cursorLeft",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+k",
+      "command": "cursorDownSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+i",
+      "command": "cursorUpSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+l",
+      "command": "cursorRightSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+j",
+      "command": "cursorLeftSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+ctrl+l",
+      "command": "cursorWordEndRight",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+ctrl+j",
+      "command": "cursorWordStartLeft",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+ctrl+l",
+      "command": "cursorWordRightSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+ctrl+j",
+      "command": "cursorWordLeftSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+o",
+      "command": "cursorEndSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+u",
+      "command": "cursorHomeSelect",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "ctrl+l",
+      "command": "cursorEnd",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "ctrl+j",
+      "command": "cursorHome",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "ctrl+alt+y",
+      "command": "editor.action.goToDeclaration"
+    },
+    {
+      "key": "ctrl+i",
+      "command": "cursorColumnSelectUp",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "ctrl+k",
+      "command": "cursorColumnSelectDown",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+ctrl+o",
+      "command": "cursorWordPartRightSelect",
+      "when": "textInputFocus"
+    },
+    {
+      "key": "alt+shift+ctrl+u",
+      "command": "cursorWordPartLeftSelect",
+      "when": "textInputFocus"
+    },
+    {
+      "key": "alt+ctrl+o",
+      "command": "cursorWordPartRight",
+      "when": "textInputFocus"
+    },
+    {
+      "key": "alt+ctrl+u",
+      "command": "cursorWordPartLeft",
+      "when": "textInputFocus"
+    },
+    {
+      "key": "alt+ctrl+k",
+      "command": "lineJumper.moveDown",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+ctrl+i",
+      "command": "lineJumper.moveUp",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+ctrl+k",
+      "command": "lineJumper.selectDown",
+      "when": "editorTextFocus"
+    },
+    {
+      "key": "alt+shift+ctrl+i",
+      "command": "lineJumper.selectUp",
+      "when": "editorTextFocus"
+    }
+  ]
+
+  
