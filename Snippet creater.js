@@ -1,17 +1,18 @@
 const fs = require('fs');
 const AUTHOR = "Bhagwat Solunke";
+const now = new Date();
 const DATE = new Date().toISOString().replace("T", " ").split(".")[0]; // Current date and time
-const FILE = "demo.cpp";
+const FILE =`demo_${now.getMinutes()}-${now.getSeconds()}.cpp`;
 
 const content = `
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
+
 /*
    Author    : ${AUTHOR}
    Created   : ${DATE}
 */
-
 
 void solve() {
  cout<<"hello world"<<endl;

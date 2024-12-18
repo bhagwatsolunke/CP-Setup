@@ -1,13 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
+
 /*
    Author    : Bhagwat Solunke
-   Created   : 2024-12-18 12:33:37
+   Created   : 2024-12-18 12:40:57
 */
 
-
 void solve() {
+
  cout<<"hello world"<<endl;
 }
 
