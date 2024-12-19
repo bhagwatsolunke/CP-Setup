@@ -27,14 +27,15 @@ using namespace std;
 #define ll long long
 
 
-void solve() {
 
+void solve() {
    int n;
-    cin >> n;
+   cin >> n;
    
 
 
 }
+
 int main() {
    ios_base::sync_with_stdio(false);
     cin.tie(NULL);
@@ -42,12 +43,10 @@ int main() {
 #ifndef ONLINE_JUDGE
     freopen("input.txt", "r", stdin);
     freopen("output.txt", "w", stdout);
-    freopen("error.txt", "w", stderr);
 #endif
 
     ll it = 1;
     // cin >> it;
-
     while (it--) solve();
     return 0;
 }
