@@ -1,17 +1,21 @@
 /*
    Author    : Bhagwat Solunke
-   Created   : 2024-12-19 13:13:57
+   Created   : 2024-12-31 14:34:08
 */
 #include <bits/stdc++.h>
 using namespace std;
 #define ll long long
-
+const int MOD = 1e9 + 7;
 
 
 void solve() {
-   int n;
-   cin >> n;
-   cout<<n*n;
+   ll n;  
+   cin >> n;  
+   vector<ll> v(n);
+        
+   for (ll i = 0; i < n; i++) {
+       cin >> v[i];
+   }
 
 
 }
@@ -26,7 +30,7 @@ int main() {
 #endif
 
     ll it = 1;
-    // cin >> it;
+    cin >> it;
     while (it--) solve();
     return 0;
 }
