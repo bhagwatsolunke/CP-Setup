@@ -143,6 +143,9 @@ int lcm(int a, int b) {
     return (a * b) / gcd(a, b);
 }
 
+long long distanceSquared(int x1, int y1, int x2, int y2) {
+    return 1LL * (x2 - x1) * (x2 - x1) + 1LL * (y2 - y1) * (y2 - y1);
+}
 
 struct Compare {
     bool operator()(int a, int b) {
