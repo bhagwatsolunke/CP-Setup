@@ -4,49 +4,98 @@ typedef long long int ll;
 #define endl "\n"
 #define mod 1e9 + 7
 
+vector<ll> removeConsecutiveDuplicates(const vector<ll>& ve) {
+  if (ve.empty()) return {};
 
+  vector<ll> result;
+  result.push_back(ve[0]); 
+
+  for (size_t i = 1; i < ve.size(); i++) {
+      if (ve[i] != ve[i - 1]) { 
+          result.push_back(ve[i]);
+      }
+  }
+
+  return result;
+}
 
 
 // Testing solutions
-bool mySolution(int n, vector<int> v, vector<int>b) {
-
-
-    ll mini = LLONG_MAX, req = 0; 
-
-    ll count = 0;
-    for (ll i = 0; i < n; i++) {
-        ll temp=b[i];
-       
+bool mySolution(ll n,  vector<ll> ve, ll k) {
  
-        if (v[i] < temp) {
-            req = temp - v[i];
-            count++;
-        } else {
-            mini = min(mini, max((v[i] - temp), 0LL)); 
-        }
-    }
- 
-    if(req <= mini && count<2) return  true ;
-    else  return false;
-  
+
+vector<ll>v=removeConsecutiveDuplicates(ve);
+n=v.size();
+
+ if(n==1) {
+  //cout<<"YES"<<endl;
+  return true;
 }
 
-bool correctSolution(int n, vector<int> a, vector<int> b) {
+for(int i=0;i<n;i++){
+  ll temp=k-v[i];
+    if(i==0){
+       if(v[i]<=v[i+1]) {
+        continue;
+       }else if(temp<=v[i+1]) {
+          v[i]=temp;
+       }else{
+
+       // cout<<"NO"<<endl;
+        return false;
+       }
+    }else if(i==n-1){
+         if(v[i]>=v[i-1]) {
+        continue;
+       }else if(temp>=v[i-1]) {
+          v[i]=temp;
+       }else{
+      //  cout<<"NO"<<endl;
+        return false;
+       }
+
+    }else{
+         if(v[i]>=v[i-1] && v[i]<=v[i+1]){
+            continue;
+         }else if( temp>=v[i-1]&& temp<=v[i+1]){
+            v[i]=temp;
+         }else{
+           //  cout<<"NO"<<endl;
+         return false;
+         }
+    }
+}
+//  cout<<"YES"<<endl;
+  return true;
+}
+
+bool correctSolution(int N, vector<ll> A, ll k ) {
       
    
-        vector<int>  d(n);
+  vector<int> B;
+  B.push_back(k);
+   
  
-        for (int i = 0; i < n; ++i) {
-            d[i] = a[i] - b[i];
+    ll previous = INT64_MIN;
+ 
+    for (auto &a : A) {
+        ll aa = B[0] - a;
+ 
+        if (a < previous)
+            a = aa;
+        else if (aa < a && aa >= previous)
+            a = aa;
+ 
+        if (a < previous) {
+           // cout << "NO" << '\n';
+            return false;
         }
  
-        sort(d.begin(), d.end());
+        previous = a;
+    }
  
-        if (d[0] + d[1] >= 0) {
-           return true;
-        } else {
-           return false;
-        }
+   // cout << "YES" << '\n';
+   return true;
 }
 
 void solve() {  
@@ -57,16 +106,16 @@ void solve() {
 
     while (cnt <= 1000) {
         int n = rand() % 10 + 1; // Random n
-     //   int k = rand() % 50 + 1; // Random k
+        int k = rand() % 5 + 1; // Random k
 
-        vector<int> arr(n);
+        vector<ll> arr(n);
         for (int i = 0; i < n; i++) arr[i] = rand() % 10; // Random array elements
        
-         vector<int> b(n);
-        for (int i = 0; i < n; i++) b[i] = rand() % 10;
+        //  vector<int> b(n);
+        // for (int i = 0; i < n; i++) b[i] = rand() % 10;
 
-        int correctAns = correctSolution(n,  arr, b);
-        int myAns = mySolution(n,  arr, b );
+        int correctAns = correctSolution(n,  arr, k);
+        int myAns = mySolution(n,  arr, k );
 
         if (correctAns != myAns) {
           //  cout << "Failed test case:" << endl;
@@ -74,9 +123,12 @@ void solve() {
          //   cout << "Array: ";
             for (int i = 0; i < n; i++) cout << arr[i] << " ";
             cout << endl;
-             for (int i = 0; i < n; i++) cout << b[i] << " ";
-            cout << endl;
+
+            //  for (int i = 0; i < n; i++) cout << b[i] << " ";
+            // cout << endl;
             
+            cout<<k<<endl;
+
             cout << "My solution output: " << myAns << endl;
             cout << "Correct solution output: " << correctAns << endl;
             break;
