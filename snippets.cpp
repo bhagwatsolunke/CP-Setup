@@ -153,6 +153,32 @@ struct Compare {
     }
 };
 
+const int MOD = 1e9 + 7;
+
+long long add(long long a, long long b) {
+    return ( (a % MOD) + (b % MOD) ) % MOD;
+}
+
+long long sub(long long a, long long b) {
+    return ( (a % MOD) - (b % MOD) + MOD ) % MOD;
+}
+
+long long mul(long long a, long long b) {
+    return ( (a % MOD) * (b % MOD) ) % MOD;
+}
+
+long long power(long long a, long long b) {
+    long long res = 1;
+    a %= MOD;
+    while(b > 0) {
+        if(b & 1) res = (res * a) % MOD;
+        a = (a * a) % MOD;
+        b >>= 1;
+    }
+    return res;
+}
+
+
 void solve() {
     printFirstnPrimes(7);
 }

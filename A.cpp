@@ -1,19 +1,10 @@
 /*
    Author    : Bhagwat Solunke
- Created   : 20-07-2025 12:30:23
+ Created   : 08-02-2026 11:36:43
 */
 #include <bits/stdc++.h>
 using namespace std;
-
 #define ll long long
-#define sz(v) (int)(v).size()
-#define all(v) (v).begin(), (v).end()
-#define rall(v) (v).rbegin(), (v).rend()  
-#define rep(i, a, b) for (int i = a; i < b; ++i)
-#define rrep(i, a, b) for (int i = (a); i >= (b); --i)
-using vi = vector<int>;                
-using vll = vector<ll>;
-using vs = vector<string>; 
 const int MOD = 1e9 + 7;
 
 template <typename T>
@@ -25,6 +16,8 @@ void output(const vector<T>& v) {
     for (const auto& x : v) cout << x << " ";
     cout << endl;
 }
+
+
 
 
 
